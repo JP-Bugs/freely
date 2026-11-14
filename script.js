@@ -1,48 +1,235 @@
-const lista = document.getElementById("lista-vagas");
+// Acessar o iframe dos filtros
 
-vagas.forEach(function(vaga) {
+const iframe = document.getElementById("area-filtros");
 
-    const cartao = document.createElement("div");
+// Função para exibir as vagas
 
-    cartao.classList.add("card");
+function mostrarVagas(lista) {
 
-    cartao.innerHTML = `
-        <div class="informacoes">
-            <h3>${vaga.titulo}</h3>
+    const listaVagas = document.getElementById("lista-vagas");
 
-            <p>${vaga.descricao}</p>
+    listaVagas.innerHTML = "";
 
-            <p>📍 <strong>Local: </strong>${vaga.local}</p>
-            <p>📅 <strong>Data: </strong>${vaga.data}</p>
-            <p>🕑 <strong>Período: </strong>${vaga.periodo}</p>
-            <p>💰 <strong>Valor: </strong>${vaga.valor}</p>
+    if (lista.length === 0) {
+        listaVagas.innerHTML = "<p>Nenhuma vaga encontrada.</p>";
+        return;
+    }
 
-        </div>
+    lista.forEach(function(vaga) {
 
-    <div class="contatos">
+        const cartao = document.createElement("div");
 
-        <a href="https://wa.me/${vaga.whatsapp}"
-           target="_blank"
-           class="botao-contato">
-            ☘ WhatsApp
-        </a>
+        cartao.classList.add("card");
 
-        <a href="mailto:${vaga.email}"
-           class="botao-contato">
-            ✉ E-mail
-        </a>
+        cartao.innerHTML = `
+            <div class="informacoes">
+                <h3>${vaga.titulo}</h3>
 
-        <a href="tel:${vaga.telefone}"
-           class="botao-contato">
-            ☎ Telefone
-        </a>
+                <p>${vaga.descricao}</p>
 
-    </div>
-    `;
+                <p>📍 <strong>Local: </strong>${vaga.local}</p>
+                <p>📅 <strong>Data: </strong>${vaga.data}</p>
+                <p>🕑 <strong>Período: </strong>${vaga.periodo}</p>
+                <p>💰 <strong>Valor: </strong>${vaga.valor}</p>
 
-    lista.appendChild(cartao);
+            </div>
+
+            <div class="contatos">
+
+                <a href="https://wa.me/${vaga.whatsapp}"
+                   target="_blank"
+                   class="botao-contato">
+                    ☘ WhatsApp
+                </a>
+
+                <a href="mailto:${vaga.email}"
+                   class="botao-contato">
+                    ✉ E-mail
+                </a>
+
+                <a href="tel:${vaga.telefone}"
+                   class="botao-contato">
+                    ☎ Telefone
+                </a>
+
+            </div>
+        `;
+
+        listaVagas.appendChild(cartao);
+
+    });
+
+}
+
+
+// Função para verificar o horário da vaga
+
+function correspondeHorario(periodo, horarioSelecionado) {
+
+    // Se nenhum horário foi selecionado
+    if (horarioSelecionado === "") {
+        return true;
+    }
+
+    // Vagas com horário flexível
+    if (periodo.toLowerCase() === "a combinar") {
+        return true;
+    }
+
+    // Encontrar os horários no texto
+    const horarios = periodo.match(/\d{1,2}:\d{2}/g);
+
+    // Se não encontrar horários, não considera a vaga
+    if (!horarios || horarios.length < 2) {
+        return false;
+    }
+
+    // Converter horários em minutos
+    function converterMinutos(hora) {
+
+        const partes = hora.split(":");
+
+        return Number(partes[0]) * 60 + Number(partes[1]);
+
+    }
+
+    const inicio = converterMinutos(horarios[0]);
+    const fim = converterMinutos(horarios[1]);
+
+    // Definir os intervalos de cada período
+    let inicioFiltro;
+    let fimFiltro;
+
+    if (horarioSelecionado === "manha") {
+        inicioFiltro = 5 * 60;
+        fimFiltro = 12 * 60;
+    }
+
+    else if (horarioSelecionado === "tarde") {
+        inicioFiltro = 12 * 60;
+        fimFiltro = 18 * 60;
+    }
+
+    else {
+        inicioFiltro = 18 * 60;
+        fimFiltro = 24 * 60;
+    }
+
+    // Verificar se os horários se cruzam
+    return inicio < fimFiltro && fim > inicioFiltro;
+
+}
+
+
+// Função para filtrar as vagas
+
+function filtrarVagas() {
+
+    const documento = iframe.contentWindow.document;
+
+    const local = documento.getElementById("local").value;
+    const data = documento.getElementById("data").value.trim();
+    const horario = documento.getElementById("horario").value;
+
+    const vagasFiltradas = vagas.filter(function(vaga) {
+
+        // Comparar localidade
+        const correspondeLocal =
+            local === "" || vaga.local === local;
+
+
+        // Comparar data (formato dd/mm/aaaa)
+        let correspondeData = true;
+
+        if (data !== "") {
+
+            // Verificar se a data está no formato correto
+            const formatoValido = /^\d{2}\/\d{2}\/\d{4}$/.test(data);
+
+            if (!formatoValido) {
+
+                correspondeData = false;
+
+            } else {
+
+                const partesData = data.split("/");
+
+                const dia = partesData[0];
+                const mes = partesData[1];
+                const ano = Number(partesData[2]);
+
+                // Verificar se a data realmente existe
+                const dataValida = new Date(ano, Number(mes) - 1, Number(dia));
+
+                const dataExiste =
+                    dataValida.getFullYear() === ano &&
+                    dataValida.getMonth() === Number(mes) - 1 &&
+                    dataValida.getDate() === Number(dia);
+
+                if (!dataExiste) {
+
+                    correspondeData = false;
+
+                } else {
+
+                    const dataSelecionada = dia + "/" + mes;
+
+                    correspondeData = vaga.data === dataSelecionada;
+
+                }
+
+            }
+
+        }
+
+
+        // Comparar horário
+        const correspondePeriodo =
+            correspondeHorario(vaga.periodo, horario);
+
+
+        return correspondeLocal &&
+               correspondeData &&
+               correspondePeriodo;
+
+    });
+
+    mostrarVagas(vagasFiltradas);
+
+}
+
+
+// Aguardar o carregamento do iframe
+
+iframe.addEventListener("load", function() {
+
+    const documento = iframe.contentWindow.document;
+
+    const botaoBuscar = documento.getElementById("buscar");
+    const botaoLimpar = documento.getElementById("limpar");
+
+    // Botão buscar
+    botaoBuscar.addEventListener("click", filtrarVagas);
+
+
+    // Botão limpar
+    botaoLimpar.addEventListener("click", function() {
+
+        documento.getElementById("local").value = "";
+        documento.getElementById("data").value = "";
+        documento.getElementById("horario").value = "";
+
+        mostrarVagas(vagas);
+
+    });
+
+    // Mostrar todas as vagas inicialmente
+    mostrarVagas(vagas);
 
 });
+
+
+// Exibição do voluntariado (mantida como estava)
 
 const listaVoluntariado = document.getElementById("lista-voluntariado");
 
@@ -75,17 +262,17 @@ voluntariados.forEach(function(atividade) {
             <a href="https://wa.me/${atividade.whatsapp}"
                target="_blank"
                class="botao-contato">
-                WhatsApp
+                ☘ WhatsApp
             </a>
 
             <a href="mailto:${atividade.email}"
                class="botao-contato">
-                E-mail
+                ✉ E-mail
             </a>
 
             <a href="tel:${atividade.telefone}"
                class="botao-contato">
-                Telefone
+                ☎ Telefone
             </a>
 
         </div>
