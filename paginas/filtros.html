@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <section class="filtros">
+
+        <h2>Encontre sua oportunidade</h2>
+
+        <div class="campos-filtro">
+
+            <div class="campo">
+                <label for="local">Localidade:</label>
+
+                <select id="local">
+                    <option value="">Todas as localidades</option>
+                    <option value="Belo Horizonte">Belo Horizonte</option>
+                    <option value="Contagem">Contagem</option>
+                    <option value="Ibirité">Ibirité</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="data">Data:</label>
+
+                <input type="date" id="data">
+            </div>
+
+            <div class="campo">
+                <label for="horario">Horário:</label>
+
+                <select id="horario">
+                    <option value="">Qualquer horário</option>
+                    <option value="manha">Manhã</option>
+                    <option value="tarde">Tarde</option>
+                    <option value="noite">Noite</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="botoes-filtro">
+
+            <button id="buscar">Buscar vagas</button>
+
+            <button id="limpar">Limpar filtros</button>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

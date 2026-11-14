@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freely</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <h1>Freely</h1>
+
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#trabalhos">Trabalhos</a>
+            <a href="#voluntariado">Voluntariado</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="inicio" class="apresentacao">
+            <h2>Conectando pessoas e oportunidades!</h2>
+            <p>
+                Encontre trabalhos, divulgue seus serviços
+                e participe de ações voluntárias na sua região.
+            </p>
+        </section>
+
+        <section id="trabalhos">
+            <h2>Oportunidades de trabalho</h2>
+
+            <div id="lista-vagas"></div>
+        </section>
+
+        <section id="voluntariado">
+            <h2>Oportunidades de voluntariado</h2>
+
+            <div id="lista-voluntariado"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Freely - Aproximando pessoas e oportunidades.</p>
+    </footer>
+
+    <script src="dados/vagas.js"></script>
+    <script src="dados/voluntariado.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
