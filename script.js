@@ -28,7 +28,7 @@ function mostrarVagas(lista) {
                 <p>${vaga.descricao}</p>
 
                 <p>📍 <strong>Local: </strong>${vaga.local}</p>
-                <p>📅 <strong>Data: </strong>${vaga.data}</p>
+                <p>📅 <strong>Data: </strong>${formatarData(vaga.data)}</p>
                 <p>🕑 <strong>Período: </strong>${vaga.periodo}</p>
                 <p>💰 <strong>Valor: </strong>${vaga.valor}</p>
 
@@ -42,7 +42,7 @@ function mostrarVagas(lista) {
                     ☘ WhatsApp
                 </a>
 
-                <a href="mailto:${vaga.email}"
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(vaga.email)}"
                    class="botao-contato">
                     ✉ E-mail
                 </a>
@@ -60,7 +60,6 @@ function mostrarVagas(lista) {
     });
 
 }
-
 
 // Função para verificar o horário da vaga
 
@@ -120,6 +119,27 @@ function correspondeHorario(periodo, horarioSelecionado) {
 
 }
 
+// Converter datas para o formato aaaa-mm-dd
+function normalizarData(data) {
+
+    // Se estiver no formato dd/mm/aaaa
+    if (data.includes("/")) {
+
+        const partes = data.split("/");
+
+        return partes[2] + "-" + partes[1] + "-" + partes[0];
+
+    }
+
+    // Se já estiver no formato aaaa-mm-dd
+    return data;
+
+}
+
+function formatarData(data) {
+    const [ano, mes, dia] = data.split("-");
+    return `${dia}/${mes}/${ano}`;
+}
 
 // Função para filtrar as vagas
 
@@ -128,7 +148,7 @@ function filtrarVagas() {
     const documento = iframe.contentWindow.document;
 
     const local = documento.getElementById("local").value;
-    const data = documento.getElementById("data").value.trim();
+    const data = documento.getElementById("data").value;
     const horario = documento.getElementById("horario").value;
 
     const vagasFiltradas = vagas.filter(function(vaga) {
@@ -137,51 +157,9 @@ function filtrarVagas() {
         const correspondeLocal =
             local === "" || vaga.local === local;
 
-
-        // Comparar data (formato dd/mm/aaaa)
-        let correspondeData = true;
-
-        if (data !== "") {
-
-            // Verificar se a data está no formato correto
-            const formatoValido = /^\d{2}\/\d{2}\/\d{4}$/.test(data);
-
-            if (!formatoValido) {
-
-                correspondeData = false;
-
-            } else {
-
-                const partesData = data.split("/");
-
-                const dia = partesData[0];
-                const mes = partesData[1];
-                const ano = Number(partesData[2]);
-
-                // Verificar se a data realmente existe
-                const dataValida = new Date(ano, Number(mes) - 1, Number(dia));
-
-                const dataExiste =
-                    dataValida.getFullYear() === ano &&
-                    dataValida.getMonth() === Number(mes) - 1 &&
-                    dataValida.getDate() === Number(dia);
-
-                if (!dataExiste) {
-
-                    correspondeData = false;
-
-                } else {
-
-                    const dataSelecionada = dia + "/" + mes;
-
-                    correspondeData = vaga.data === dataSelecionada;
-
-                }
-
-            }
-
-        }
-
+        // Comparar data
+        const correspondeData =
+            data === "" || normalizarData(vaga.data) === data;
 
         // Comparar horário
         const correspondePeriodo =
@@ -198,9 +176,10 @@ function filtrarVagas() {
 
 }
 
+// Mostrar todas as vagas imediatamente
+mostrarVagas(vagas);
 
 // Aguardar o carregamento do iframe
-
 iframe.addEventListener("load", function() {
 
     const documento = iframe.contentWindow.document;
@@ -210,7 +189,6 @@ iframe.addEventListener("load", function() {
 
     // Botão buscar
     botaoBuscar.addEventListener("click", filtrarVagas);
-
 
     // Botão limpar
     botaoLimpar.addEventListener("click", function() {
@@ -223,11 +201,7 @@ iframe.addEventListener("load", function() {
 
     });
 
-    // Mostrar todas as vagas inicialmente
-    mostrarVagas(vagas);
-
 });
-
 
 // Exibição do voluntariado (mantida como estava)
 
@@ -249,11 +223,15 @@ voluntariados.forEach(function(atividade) {
 
             <p>${atividade.descricao}</p>
 
-            <p>📍 ${atividade.local}</p>
+            <p>📍 <strong>Local: </strong>${atividade.local}</p>
 
-            <p>📅 Período: ${atividade.periodo}</p>
+            <p>📅 <strong>Período: </strong>${atividade.periodo}</p>
 
-            <p>🕑 Carga horária: ${atividade.cargaHoraria}</p>
+            <p>🕑 <strong>Carga horária: </strong>${atividade.cargaHoraria}</p>
+
+            <p>👤 <strong>Voluntários necessários: </strong>${atividade.quantidadeVoluntarios}</p>
+
+            <p>📃 <strong>Emitirá Certificado: </strong>${atividade.certificado}</p>
 
         </div>
 
@@ -265,7 +243,7 @@ voluntariados.forEach(function(atividade) {
                 ☘ WhatsApp
             </a>
 
-            <a href="mailto:${atividade.email}"
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(atividade.email)}"
                class="botao-contato">
                 ✉ E-mail
             </a>

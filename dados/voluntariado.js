@@ -6,6 +6,8 @@ const voluntariados = [
         local: "Ibirité",
         periodo: "20/11 a 25/11",
         cargaHoraria: "12 horas",
+        quantidadeVoluntarios: "10",
+        certificado: "Sim",
         whatsapp: "5531999999999",
         email: "solidariedade@email.com",
         telefone: "+5531999999999"
@@ -18,6 +20,8 @@ const voluntariados = [
         local: "Contagem",
         periodo: "22/11 a 30/11",
         cargaHoraria: "8 horas",
+        quantidadeVoluntarios: "15",
+        certificado: "Não",
         whatsapp: "5531988888888",
         email: "animais@email.com",
         telefone: "+5531988888888"
@@ -30,6 +34,8 @@ const voluntariados = [
         local: "Belo Horizonte",
         periodo: "25/11 a 10/12",
         cargaHoraria: "10 horas",
+        quantidadeVoluntarios: "5",
+        certificado: "Sim",
         whatsapp: "5531977777777",
         email: "educacao@email.com",
         telefone: "+5531977777777"

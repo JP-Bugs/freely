@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Gerador de Certificados - Freely</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: aliceblue;
+            margin: 30px;
+            color: navy;
+        }
+
+        h1 {
+            color: navy;
+        }
+
+        h2 {
+            color: darkblue;
+        }
+
+        #formularioCertificado {
+            background-color: white;
+            max-width: 600px;
+            padding: 25px;
+            border-radius: 10px;
+            border: 2px solid lightsteelblue;
+        }
+
+        .campo {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: darkslategray;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid steelblue;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        button {
+            background-color: steelblue;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: navy;
+        }
+
+        #botaoImprimir {
+            display: none;
+        }
+
+        #certificado {
+            background-color: white;
+            width: 800px;
+            min-height: 500px;
+            margin: 40px auto;
+            padding: 50px;
+            border: 3px solid steelblue;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        #certificado h1 {
+            color: navy;
+            font-size: 36px;
+        }
+
+        #certificado h2 {
+            color: darkblue;
+        }
+
+        #certificado p {
+            color: dimgray;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        #certificado #certParticipante {
+            font-size: 28px;
+            margin: 25px 0;
+        }
+
+        #certificado #certAtividade {
+            font-weight: bold;
+        }
+
+        @media print {
+
+            @page {
+                size: A4;
+                margin: 10mm;
+            }
+
+            body {
+                background-color: white;
+                margin: 0;
+            }
+
+            body * {
+                visibility: hidden;
+            }
+
+            #certificado,
+            #certificado * {
+                visibility: visible;
+            }
+
+            #certificado {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                min-height: 190mm;
+                margin: 0;
+                border: 3px solid steelblue;
+                box-sizing: border-box;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Gerador de Certificados Freely</h1>
+
+    <p>Preencha os dados abaixo para gerar o certificado.</p>
+
+    <h2>Dados da atividade</h2>
+
+    <form id="formularioCertificado">
+
+        <div class="campo">
+            <label for="nomeParticipante">Nome do participante:</label>
+            <input type="text" id="nomeParticipante" required>
+        </div>
+
+        <div class="campo">
+            <label for="nomeEmpresa">Nome da empresa ou organização:</label>
+            <input type="text" id="nomeEmpresa" required>
+        </div>
+
+        <div class="campo">
+            <label for="atividade">Descrição da atividade feita:</label>
+            <input type="text" id="atividade" required>
+        </div>
+
+        <div class="campo">
+            <label for="dataAtividade">Data da atividade:</label>
+            <input type="date" id="dataAtividade" required>
+        </div>
+
+        <div class="campo">
+            <label for="horas">Quantidade de horas:</label>
+            <input type="number" id="horas" min="1" required>
+        </div>
+
+        <div class="campo">
+            <label for="nomeResponsavel">Nome do responsável:</label>
+            <input type="text" id="nomeResponsavel" required>
+        </div>
+
+        <button type="submit">Gerar certificado</button>
+
+    </form>
+
+    <div id="certificado" style="display: none;">
+
+        <h1>CERTIFICADO DE PARTICIPAÇÃO</h1>
+
+        <p>A Freely, juntamente com a organização</p>
+
+        <h2 id="certEmpresa"></h2>
+
+        <p>Certifica que</p>
+
+        <h2 id="certParticipante"></h2>
+
+        <p>Participou da seguinte atividade voluntária:</p>
+
+        <p id="certAtividade"></p>
+
+        <p>
+            Realizada em: <span id="certData"></span>
+        </p>
+
+        <p>
+            Carga horária: <span id="certHoras"></span> horas
+        </p>
+
+        <br><br>
+
+        <p>________________________________</p>
+
+        <p id="certResponsavel"></p>
+
+        <p>Responsável pela atividade</p>
+
+    </div>
+
+    <button type="button" id="botaoImprimir"
+        onclick="window.print()">
+        Imprimir / Salvar em PDF
+    </button>
+
+    <script>
+
+        let formulario = document.getElementById("formularioCertificado");
+
+        formulario.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let nomeParticipante = document.getElementById("nomeParticipante").value;
+            let nomeEmpresa = document.getElementById("nomeEmpresa").value;
+            let atividade = document.getElementById("atividade").value;
+            let dataAtividade = document.getElementById("dataAtividade").value;
+            let dataFormatada = dataAtividade.split("-").reverse().join("/");
+            let horas = document.getElementById("horas").value;
+            let nomeResponsavel = document.getElementById("nomeResponsavel").value;
+
+            document.getElementById("certParticipante").textContent = nomeParticipante;
+            document.getElementById("certEmpresa").textContent = nomeEmpresa;
+            document.getElementById("certAtividade").textContent = atividade;
+            document.getElementById("certData").textContent = dataFormatada;
+            document.getElementById("certHoras").textContent = horas;
+            document.getElementById("certResponsavel").textContent = nomeResponsavel;
+
+            document.getElementById("certificado").style.display = "block";
+
+            document.getElementById("botaoImprimir").style.display = "inline-block";
+
+        });
+
+    </script>
+
+</body>
+
+</html>
