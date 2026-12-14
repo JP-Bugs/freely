@@ -1,5 +1,10 @@
 /* Configurações gerais */
 
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -231,6 +236,60 @@ footer {
     padding: 20px;
 }
 
+/* Página de proposta de vaga */
+
+.pagina-propor-vaga {
+    width: 90%;
+    max-width: 900px;
+    margin: 40px auto;
+}
+
+.introducao-vaga {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.introducao-vaga h2 {
+    color: #102b50;
+    margin-bottom: 20px;
+}
+
+.introducao-vaga p {
+    max-width: 600px;
+    line-height: 1.7;
+    margin: 15 auto;
+}
+
+.formulario-vaga {
+    margin-top: 40px;
+}
+
+.formulario-vaga h2 {
+    color: #102b50;
+    margin-bottom: 20px;
+}
+
+.formulario-vaga iframe {
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+}
+
+.botao-voltar {
+    color: white;
+    background-color: #102b50;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.botao-voltar:hover {
+    background-color: #1c477a;
+    color: white;
+}
+
 /* Mudança de proporção para celulares */
 
 @media (max-width: 600px) {
@@ -331,57 +390,4 @@ footer {
         border: none;
     }
 
-}
-
-/* Página de proposta de vaga */
-
-.pagina-propor-vaga {
-    width: 90%;
-    max-width: 900px;
-    margin: 40px auto;
-}
-
-.introducao-vaga {
-    text-align: center;
-    margin-bottom: 40px;
-}
-
-.introducao-vaga h2 {
-    color: #102b50;
-    margin-bottom: 20px;
-}
-
-.introducao-vaga p {
-    line-height: 1.7;
-    margin-bottom: 15px;
-}
-
-.formulario-vaga {
-    margin-top: 40px;
-}
-
-.formulario-vaga h2 {
-    color: #102b50;
-    margin-bottom: 20px;
-}
-
-.formulario-vaga iframe {
-    width: 100%;
-    border: none;
-    border-radius: 10px;
-}
-
-.botao-voltar {
-    color: white;
-    background-color: #102b50;
-    text-decoration: none;
-    padding: 10px 20px;
-    border-radius: 8px;
-    display: inline-block;
-    transition: 0.3s;
-}
-
-.botao-voltar:hover {
-    background-color: #1c477a;
-    color: white;
 }
