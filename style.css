@@ -473,3 +473,19 @@ Mudança de proporção para celulares
         font-size: 11px;
     }
 }
+
+/* Ajuste da altura dos filtros em telas menores */
+
+/* Notebooks e tablets */
+@media (max-width: 900px) {
+    #area-filtros {
+        height: 480px;
+    }
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+    #area-filtros {
+        height: 650px;
+    }
+}
