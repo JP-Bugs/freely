@@ -37,19 +37,21 @@ function mostrarVagas(lista) {
             <div class="contatos">
 
                 <a href="https://wa.me/${vaga.whatsapp}"
-                   target="_blank"
-                   class="botao-contato">
-                    ☘ WhatsApp
+                target="_blank"
+                class="botao-contato">
+                ☘ WhatsApp
                 </a>
 
                 <a href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(vaga.email)}"
-                   class="botao-contato">
-                    ✉ E-mail
+                target="_blank"
+                class="botao-contato">
+                ✉ E-mail
                 </a>
 
                 <a href="tel:${vaga.telefone}"
-                   class="botao-contato">
-                    ☎ Telefone
+                target="_blank"
+                class="botao-contato">
+                ☎ Telefone
                 </a>
 
             </div>
@@ -238,19 +240,21 @@ voluntariados.forEach(function(atividade) {
         <div class="contatos">
 
             <a href="https://wa.me/${atividade.whatsapp}"
-               target="_blank"
-               class="botao-contato">
-                ☘ WhatsApp
+            target="_blank"
+            class="botao-contato">
+            ☘ WhatsApp
             </a>
 
             <a href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(atividade.email)}"
-               class="botao-contato">
-                ✉ E-mail
+            target="_blank"
+            class="botao-contato">
+            ✉ E-mail
             </a>
 
             <a href="tel:${atividade.telefone}"
-               class="botao-contato">
-                ☎ Telefone
+            target="_blank"
+            class="botao-contato">
+            ☎ Telefone
             </a>
 
         </div>
