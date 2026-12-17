@@ -290,7 +290,9 @@ footer {
     color: white;
 }
 
-/* Mudança de proporção para celulares */
+/*------------------------------------ 
+Mudança de proporção para celulares 
+------------------------------------*/
 
 @media (max-width: 600px) {
     .card {
@@ -313,33 +315,6 @@ footer {
 
     .botoes-filtro button {
         width: 100%;
-    }
-
-    header {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        padding: 20px 15px;
-        gap: 15px;
-    }
-
-    header h1 {
-        font-size: 36px;
-        margin: 0;
-    }
-
-    header nav {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 12px;
-        width: 100%;
-    }
-
-    header nav a {
-        font-size: 16px;
-        text-align: center;
     }
 }
 
@@ -389,5 +364,93 @@ footer {
         height: 650px;
         border: none;
     }
+}
 
+/* Cabeçalho responsivo para telas menores (se Deus quiser agora vai dar certo) */
+
+/* Tablets */
+@media (max-width: 900px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .identidade {
+        justify-content: center;
+    }
+
+    header nav {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px 20px;
+        width: 100%;
+    }
+
+    header nav a {
+        margin: 0;
+    }
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+
+    header {
+        padding: 20px 15px;
+        gap: 18px;
+    }
+
+    .identidade {
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .identidade h1 {
+        font-size: 32px;
+        margin: 0;
+    }
+
+    .email-site {
+        font-size: 11px;
+    }
+
+    header nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        width: 100%;
+    }
+
+    header nav a {
+        margin: 0;
+        padding: 5px;
+        text-align: center;
+        font-size: 14px;
+        line-height: 1.4;
+        min-width: 0;
+    }
+
+    .separador {
+        display: none;
+    }
+
+    header nav a:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Celulares comicamente pequenos */
+@media (max-width: 400px) {
+
+    header nav {
+        grid-template-columns: 1fr;
+    }
+
+    header nav a:last-child {
+        grid-column: auto;
+    }
 }
